@@ -1,0 +1,690 @@
+#include <stdio.h>
+
+static int run_safety_algorithm(int processes, int resources,
+                                int allocation[processes][resources],
+                                int maximum[processes][resources],
+                                int available[resources],
+                                int display_matrices)
+{
+    int need[processes][resources];
+    int work[resources];
+    int finish[processes];
+    int safeSequence[processes];
+
+    // Calculate Need Matrix
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            need[i][j] = maximum[i][j] - allocation[i][j];
+        }
+    }
+
+    // Display Matrices (Optional)
+    if (display_matrices == 1)
+    {
+        // Display Allocation Matrix
+        printf("\n--- Allocation Matrix ---\n");
+
+        for (int i = 0; i < processes; i++)
+        {
+            printf("P%d\t", i);
+
+            for (int j = 0; j < resources; j++)
+            {
+                printf("%d\t", allocation[i][j]);
+            }
+
+            printf("\n");
+        }
+
+        // Display Maximum Matrix
+        printf("\n--- Maximum Matrix ---\n");
+
+        for (int i = 0; i < processes; i++)
+        {
+            printf("P%d\t", i);
+
+            for (int j = 0; j < resources; j++)
+            {
+                printf("%d\t", maximum[i][j]);
+            }
+
+            printf("\n");
+        }
+
+        // Display Need Matrix
+        printf("\n--- Need Matrix ---\n");
+
+        for (int i = 0; i < processes; i++)
+        {
+            printf("P%d\t", i);
+
+            for (int j = 0; j < resources; j++)
+            {
+                printf("%d\t", need[i][j]);
+            }
+
+            printf("\n");
+        }
+
+        // Display Available Resources
+        printf("\n--- Available Resources ---\n");
+
+        for (int j = 0; j < resources; j++)
+        {
+            printf("%d\t", available[j]);
+        }
+
+        printf("\n");
+    }
+
+    // Initialize Work and Finish
+    for (int j = 0; j < resources; j++)
+    {
+        work[j] = available[j];
+    }
+
+    for (int i = 0; i < processes; i++)
+    {
+        finish[i] = 0;
+    }
+
+    // Safety Algorithm
+    int count = 0;
+
+    while (count < processes)
+    {
+        int foundProcess = 0;
+
+        for (int i = 0; i < processes; i++)
+        {
+            if (finish[i] == 0)
+            {
+                int canFinish = 1;
+
+                for (int j = 0; j < resources; j++)
+                {
+                    if (need[i][j] > work[j])
+                    {
+                        canFinish = 0;
+                        break;
+                    }
+                }
+
+                if (canFinish == 1)
+                {
+                    for (int j = 0; j < resources; j++)
+                    {
+                        work[j] += allocation[i][j];
+                    }
+
+                    finish[i] = 1;
+                    safeSequence[count] = i;
+                    count++;
+
+                    foundProcess = 1;
+                }
+            }
+        }
+
+        if (foundProcess == 0)
+        {
+            break;
+        }
+    }
+
+    // Display Result
+    if (count == processes)
+    {
+        printf("\nSystem is in SAFE state.\n");
+        printf("Safe Sequence: ");
+
+        for (int i = 0; i < processes; i++)
+        {
+            printf("P%d", safeSequence[i]);
+
+            if (i < processes - 1)
+            {
+                printf(" -> ");
+            }
+        }
+
+        printf("\n");
+        return 1;
+    }
+    else
+    {
+        printf("\nSystem is in UNSAFE state.\n");
+        printf("No safe sequence exists.\n");
+        return 0;
+    }
+}
+
+
+// Banker's Algorithm - Manual Input
+void bankers_safety_check(void)
+{
+    int processes, resources;
+
+    printf("\n--- Banker's Algorithm ---\n");
+
+    printf("Enter number of processes: ");
+    scanf("%d", &processes);
+
+    if (processes <= 0)
+    {
+        printf("Error: Number of processes must be positive.\n");
+        return;
+    }
+
+    printf("Enter number of resource types: ");
+    scanf("%d", &resources);
+
+    if (resources <= 0)
+    {
+        printf("Error: Number of resources must be positive.\n");
+        return;
+    }
+
+    int allocation[processes][resources];
+    int maximum[processes][resources];
+    int available[resources];
+
+    // Allocation Matrix Input
+    printf("\n--- Allocation Matrix Input ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        printf("Enter allocation for P%d: ", i);
+
+        for (int j = 0; j < resources; j++)
+        {
+            scanf("%d", &allocation[i][j]);
+
+            if (allocation[i][j] < 0)
+            {
+                printf("Error: Allocation cannot be negative.\n");
+                return;
+            }
+        }
+    }
+
+    // Maximum Matrix Input
+    printf("\n--- Maximum Matrix Input ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        printf("Enter maximum for P%d: ", i);
+
+        for (int j = 0; j < resources; j++)
+        {
+            scanf("%d", &maximum[i][j]);
+
+            if (maximum[i][j] < allocation[i][j])
+            {
+                printf("Error: Maximum cannot be less than Allocation.\n");
+                return;
+            }
+        }
+    }
+
+    // Available Resources Input
+    printf("\nEnter available resources: ");
+
+    for (int j = 0; j < resources; j++)
+    {
+        scanf("%d", &available[j]);
+
+        if (available[j] < 0)
+        {
+            printf("Error: Available resources cannot be negative.\n");
+            return;
+        }
+    }
+
+    run_safety_algorithm(
+        processes, resources, allocation, maximum, available, 1
+    );
+}
+
+
+// Load Sample Scenario
+void bankers_load_sample_scenario(void)
+{
+    int processes = 5;
+    int resources = 3;
+
+    int allocation[5][3] = {
+        {0, 1, 0},
+        {2, 0, 0},
+        {3, 0, 2},
+        {2, 1, 1},
+        {0, 0, 2}
+    };
+
+    int maximum[5][3] = {
+        {7, 5, 3},
+        {3, 2, 2},
+        {9, 0, 2},
+        {2, 2, 2},
+        {4, 3, 3}
+    };
+
+    int available[3] = {3, 3, 2};
+
+    printf("\n--- Sample Scenario Loaded ---\n");
+    printf("Processes: 5\n");
+    printf("Resource Types: 3\n");
+
+    run_safety_algorithm(
+        processes, resources, allocation, maximum, available, 1
+    );
+}
+
+
+// Resource Request Simulator
+void bankers_resource_request(void)
+{
+    int processes = 5;
+    int resources = 3;
+
+    int allocation[5][3] = {
+        {0, 1, 0},
+        {2, 0, 0},
+        {3, 0, 2},
+        {2, 1, 1},
+        {0, 0, 2}
+    };
+
+    int maximum[5][3] = {
+        {7, 5, 3},
+        {3, 2, 2},
+        {9, 0, 2},
+        {2, 2, 2},
+        {4, 3, 3}
+    };
+
+    int available[3] = {3, 3, 2};
+    int need[5][3];
+    int request[3];
+    int process;
+
+    printf("\n--- Resource Request Simulator ---\n");
+    printf("Sample Scenario Loaded.\n");
+
+    printf("Enter process number (0-4): ");
+    scanf("%d", &process);
+
+    if (process < 0 || process >= processes)
+    {
+        printf("Error: Invalid process number.\n");
+        return;
+    }
+
+    // Calculate Need
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            need[i][j] = maximum[i][j] - allocation[i][j];
+        }
+    }
+
+    // Request Input
+    printf("Enter resource request for P%d: ", process);
+
+    for (int j = 0; j < resources; j++)
+    {
+        scanf("%d", &request[j]);
+
+        if (request[j] < 0)
+        {
+            printf("Error: Request cannot be negative.\n");
+            return;
+        }
+    }
+
+    // Check Request <= Need
+    for (int j = 0; j < resources; j++)
+    {
+        if (request[j] > need[process][j])
+        {
+            printf("\nRequest denied: Exceeds maximum claim.\n");
+            return;
+        }
+    }
+
+    // Check Request <= Available
+    for (int j = 0; j < resources; j++)
+    {
+        if (request[j] > available[j])
+        {
+            printf("\nRequest cannot be granted now.\n");
+            printf("Insufficient available resources. Process must wait.\n");
+            return;
+        }
+    }
+
+    // Tentative Allocation
+    for (int j = 0; j < resources; j++)
+    {
+        available[j] -= request[j];
+        allocation[process][j] += request[j];
+    }
+
+    printf("\nChecking safety after tentative allocation...\n");
+
+    // Safety Check
+    int safe = run_safety_algorithm(
+        processes, resources, allocation, maximum, available, 1
+    );
+
+    if (safe == 1)
+    {
+        printf("\nRequest GRANTED to P%d.\n", process);
+    }
+    else
+    {
+        // Rollback
+        for (int j = 0; j < resources; j++)
+        {
+            available[j] += request[j];
+            allocation[process][j] -= request[j];
+        }
+
+        printf("\nRequest DENIED.\n");
+        printf("Unsafe state detected. Allocation rolled back.\n");
+
+        printf("\n--- Restored Original State ---\n");
+
+        run_safety_algorithm(
+            processes, resources, allocation, maximum, available, 0
+        );
+    }
+}
+
+// Deadlock Detection Algorithm
+void deadlock_detection(void)
+{
+    int processes, resources;
+
+    printf("\n--- Deadlock Detection ---\n");
+
+    printf("Enter number of processes: ");
+    scanf("%d", &processes);
+
+    if (processes <= 0)
+    {
+        printf("Error: Number of processes must be positive.\n");
+        return;
+    }
+
+    printf("Enter number of resource types: ");
+    scanf("%d", &resources);
+
+    if (resources <= 0)
+    {
+        printf("Error: Number of resources must be positive.\n");
+        return;
+    }
+
+    int allocation[processes][resources];
+    int request[processes][resources];
+    int available[resources];
+    int work[resources];
+    int finish[processes];
+
+    // Allocation Matrix Input
+    printf("\n--- Allocation Matrix Input ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        printf("Enter allocation for P%d: ", i);
+
+        for (int j = 0; j < resources; j++)
+        {
+            scanf("%d", &allocation[i][j]);
+
+            if (allocation[i][j] < 0)
+            {
+                printf("Error: Allocation cannot be negative.\n");
+                return;
+            }
+        }
+    }
+
+    // Request Matrix Input
+    printf("\n--- Request Matrix Input ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        printf("Enter request for P%d: ", i);
+
+        for (int j = 0; j < resources; j++)
+        {
+            scanf("%d", &request[i][j]);
+
+            if (request[i][j] < 0)
+            {
+                printf("Error: Request cannot be negative.\n");
+                return;
+            }
+        }
+    }
+
+    // Available Resources Input
+    printf("\nEnter available resources: ");
+
+    for (int j = 0; j < resources; j++)
+    {
+        scanf("%d", &available[j]);
+
+        if (available[j] < 0)
+        {
+            printf("Error: Available resources cannot be negative.\n");
+            return;
+        }
+    }
+
+    // Initialize Work
+    for (int j = 0; j < resources; j++)
+    {
+        work[j] = available[j];
+    }
+
+    // Initialize Finish
+    for (int i = 0; i < processes; i++)
+    {
+        int hasAllocation = 0;
+
+        for (int j = 0; j < resources; j++)
+        {
+            if (allocation[i][j] > 0)
+            {
+                hasAllocation = 1;
+                break;
+            }
+        }
+
+        finish[i] = (hasAllocation == 0) ? 1 : 0;
+    }
+
+    // Deadlock Detection Algorithm
+    int foundProcess;
+
+    do
+    {
+        foundProcess = 0;
+
+        for (int i = 0; i < processes; i++)
+        {
+            if (finish[i] == 0)
+            {
+                int canFinish = 1;
+
+                for (int j = 0; j < resources; j++)
+                {
+                    if (request[i][j] > work[j])
+                    {
+                        canFinish = 0;
+                        break;
+                    }
+                }
+
+                if (canFinish == 1)
+                {
+                    for (int j = 0; j < resources; j++)
+                    {
+                        work[j] += allocation[i][j];
+                    }
+
+                    finish[i] = 1;
+                    foundProcess = 1;
+                }
+            }
+        }
+
+    } while (foundProcess == 1);
+
+    // Display Result
+    int deadlockCount = 0;
+
+    printf("\n--- Deadlock Detection Result ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        if (finish[i] == 0)
+        {
+            printf("P%d is DEADLOCKED.\n", i);
+            deadlockCount++;
+        }
+    }
+
+    if (deadlockCount == 0)
+    {
+        printf("No deadlock detected.\n");
+    }
+    else
+    {
+        printf("Total deadlocked processes: %d\n", deadlockCount);
+    }
+}
+
+
+// Resource Allocation Graph
+void resource_allocation_graph(void)
+{
+    int processes, resources;
+
+    printf("\n--- Resource Allocation Graph ---\n");
+
+    printf("Enter number of processes: ");
+    scanf("%d", &processes);
+
+    if (processes <= 0)
+    {
+        printf("Error: Number of processes must be positive.\n");
+        return;
+    }
+
+    printf("Enter number of resource types: ");
+    scanf("%d", &resources);
+
+    if (resources <= 0)
+    {
+        printf("Error: Number of resources must be positive.\n");
+        return;
+    }
+
+    int allocation[processes][resources];
+    int request[processes][resources];
+
+    // Allocation Matrix Input
+    printf("\n--- Allocation Matrix Input ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        printf("Enter allocation for P%d: ", i);
+
+        for (int j = 0; j < resources; j++)
+        {
+            scanf("%d", &allocation[i][j]);
+
+            if (allocation[i][j] < 0)
+            {
+                printf("Error: Allocation cannot be negative.\n");
+                return;
+            }
+        }
+    }
+
+    // Request Matrix Input
+    printf("\n--- Request Matrix Input ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        printf("Enter request for P%d: ", i);
+
+        for (int j = 0; j < resources; j++)
+        {
+            scanf("%d", &request[i][j]);
+
+            if (request[i][j] < 0)
+            {
+                printf("Error: Request cannot be negative.\n");
+                return;
+            }
+        }
+    }
+
+    // Display Resource Allocation Graph
+    printf("\n--- Resource Allocation Graph Edges ---\n");
+
+    printf("\nAllocation Edges:\n");
+
+    int allocationCount = 0;
+
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            for (int k = 0; k < allocation[i][j]; k++)
+            {
+                printf("R%d -> P%d\n", j, i);
+                allocationCount++;
+            }
+        }
+    }
+
+    if (allocationCount == 0)
+    {
+        printf("No allocation edges.\n");
+    }
+
+    printf("\nRequest Edges:\n");
+
+    int requestCount = 0;
+
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            for (int k = 0; k < request[i][j]; k++)
+            {
+                printf("P%d -> R%d\n", i, j);
+                requestCount++;
+            }
+        }
+    }
+
+    if (requestCount == 0)
+    {
+        printf("No request edges.\n");
+    }
+
+    if (allocationCount == 0 && requestCount == 0)
+    {
+        printf("\nGraph has no edges.\n");
+    }
+}
