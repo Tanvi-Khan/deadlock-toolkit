@@ -1,0 +1,6 @@
+# Compiled executable
+deadlock-toolkit
+
+# Debug files
+*.o
+*.out
