@@ -16,7 +16,8 @@ int main(void)
         printf("3. Deadlock Detection\n");
         printf("4. Resource Allocation Graph\n");
         printf("5. Load Sample Scenario\n");
-        printf("6. Exit\n");
+        printf("6. Load Scenario From File\n");
+        printf("7. Exit\n");
 
         printf("------------------------------------\n");
         printf("Enter your choice: ");
@@ -54,14 +55,18 @@ int main(void)
                 break;
 
             case 6:
-                printf("Exiting Deadlock Toolkit. Goodbye!\n");
+                bankers_file_input();
                 break;
+           
+            case 7:
+               printf("Exiting Deadlock Toolkit. Goodbye!\n");
+                 break;
 
             default:
                 printf("Invalid choice! Please try again.\n");
         }
 
-    } while (choice != 6);
+    } while (choice != 7);
 
     return 0;
 }

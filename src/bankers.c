@@ -321,6 +321,97 @@ void bankers_load_sample_scenario(void)
 }
 
 
+// Banker's Algorithm - File Input
+void bankers_file_input(void)
+{
+    char filename[256];
+
+    printf("Enter input file path: ");
+    scanf("%255s", filename);
+
+    FILE *file = fopen(filename, "r");
+
+    if (file == NULL)
+    {
+        printf("Error: Could not open input file.\n");
+        return;
+    }
+
+    int processes, resources;
+
+    if (fscanf(file, "%d %d", &processes, &resources) != 2)
+    {
+        printf("Error: Invalid file format.\n");
+        fclose(file);
+        return;
+    }
+
+    if (processes <= 0 || processes > 100 ||
+        resources <= 0 || resources > 100)
+    {
+        printf("Error: Invalid process or resource count.\n");
+        fclose(file);
+        return;
+    }
+
+    int allocation[processes][resources];
+    int maximum[processes][resources];
+    int available[resources];
+
+    // Read Allocation Matrix
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            if (fscanf(file, "%d", &allocation[i][j]) != 1 ||
+                allocation[i][j] < 0)
+            {
+                printf("Error: Invalid Allocation Matrix.\n");
+                fclose(file);
+                return;
+            }
+        }
+    }
+
+    // Read Maximum Matrix
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            if (fscanf(file, "%d", &maximum[i][j]) != 1 ||
+                maximum[i][j] < allocation[i][j])
+            {
+                printf("Error: Invalid Maximum Matrix.\n");
+                fclose(file);
+                return;
+            }
+        }
+    }
+
+    // Read Available Resources
+    for (int j = 0; j < resources; j++)
+    {
+        if (fscanf(file, "%d", &available[j]) != 1 ||
+            available[j] < 0)
+        {
+            printf("Error: Invalid Available Resources.\n");
+            fclose(file);
+            return;
+        }
+    }
+
+    fclose(file);
+
+    printf("\n--- Scenario Loaded From File ---\n");
+    printf("Processes: %d\n", processes);
+    printf("Resource Types: %d\n", resources);
+
+    run_safety_algorithm(
+        processes, resources, allocation, maximum, available, 1
+    );
+}
+
+
 // Resource Request Simulator
 void bankers_resource_request(void)
 {
