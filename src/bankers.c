@@ -90,6 +90,25 @@ static int run_safety_algorithm(int processes, int resources,
         finish[i] = 0;
     }
 
+        if (display_matrices == 1)
+    {
+        printf("\n--- Initial Work and Finish ---\n");
+
+        printf("Work: ");
+        for (int j = 0; j < resources; j++)
+        {
+            printf("%d ", work[j]);
+        }
+
+        printf("\nFinish: ");
+        for (int i = 0; i < processes; i++)
+        {
+            printf("%d ", finish[i]);
+        }
+
+        printf("\n");
+    }
+
     // Safety Algorithm
     int count = 0;
 
@@ -122,6 +141,25 @@ static int run_safety_algorithm(int processes, int resources,
                     finish[i] = 1;
                     safeSequence[count] = i;
                     count++;
+                    
+                    if (display_matrices == 1)
+                    {
+                        printf("\nAfter P%d finishes:\n", i);
+
+                        printf("Work: ");
+                        for (int j = 0; j < resources; j++)
+                        {
+                            printf("%d ", work[j]);
+                        }
+
+                        printf("\nFinish: ");
+                        for (int k = 0; k < processes; k++)
+                        {
+                            printf("%d ", finish[k]);
+                        }
+
+                        printf("\n");
+                    }
 
                     foundProcess = 1;
                 }
