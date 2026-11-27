@@ -1,18 +1,21 @@
+
 # Deadlock Toolkit
 
 A terminal-based deadlock simulator developed in C for Operating System Lab.
 
 ## Overview
 
-Deadlock Toolkit is an educational project that demonstrates important deadlock handling techniques in Operating Systems. It allows users to explore resource allocation, system safety, and deadlock detection through a simple command-line interface.
+Deadlock Toolkit is an educational project that demonstrates important deadlock handling techniques in Operating Systems. It allows users to explore resource allocation, system safety, resource requests, and deadlock detection through a simple command-line interface.
 
 ## Features
 
-- **Banker's Algorithm (Safety Check):** Determines whether the system is in a safe or unsafe state and displays the safe sequence.
+- **Banker's Algorithm (Safety Check):** Determines whether the system is in a safe or unsafe state, calculates the Need matrix, and displays the safe sequence.
 - **Resource Request Simulator:** Simulates resource requests and checks whether granting a request keeps the system in a safe state. Supports rollback when a request is denied.
+- **File Input Support:** Loads Banker's Algorithm, resource request, and deadlock detection scenarios from input files.
 - **Deadlock Detection:** Detects processes involved in a deadlock using Allocation, Request, and Available data.
 - **Resource Allocation Graph:** Displays resource allocation and request edges in text format.
 - **Sample Scenario:** Loads a predefined safe scenario for testing Banker's Algorithm.
+- **Input Validation:** Checks important input conditions such as positive dimensions, non-negative resource values, and valid process numbers.
 
 ## Technologies Used
 
@@ -33,6 +36,12 @@ deadlock-toolkit/
 ├── tests/
 │   └── TEST_CASES.md
 ├── examples/
+│   ├── bankers_safe.txt
+│   ├── bankers_unsafe.txt
+│   ├── deadlock_no_deadlock.txt
+│   ├── deadlock_detected.txt
+│   ├── request_granted.txt
+│   └── request_unsafe.txt
 ├── docs/
 ├── makefile
 └── README.md
@@ -64,30 +73,67 @@ make
 ./deadlock-toolkit
 ```
 
-## Available Options
+## Available Menu Options
 
-1. Banker's Algorithm (Safety Check)
-2. Resource Request Simulator
-3. Deadlock Detection
-4. Resource Allocation Graph
-5. Load Sample Scenario
-6. Exit
+1. Banker's Algorithm (Safety Check) - Manual Input
+2. Resource Request Simulator - Manual Input
+3. Resource Request From File
+4. Deadlock Detection - Manual Input
+5. Resource Allocation Graph
+6. Load Sample Scenario
+7. Banker's Algorithm From File
+8. Deadlock Detection From File
+9. Exit
+
+## File Input Examples
+
+The `examples/` directory contains sample input files:
+
+- `bankers_safe.txt` - Safe state scenario.
+- `bankers_unsafe.txt` - Unsafe state scenario.
+- `deadlock_no_deadlock.txt` - Scenario without deadlock.
+- `deadlock_detected.txt` - Scenario with deadlock.
+- `request_granted.txt` - Resource request that can be granted.
+- `request_unsafe.txt` - Resource request that must be denied.
+
+To use a file input option:
+
+1. Run the program.
+2. Select the appropriate file input option.
+3. Enter the example file path when prompted.
+
+Example:
+
+```text
+examples/request_granted.txt
+```
 
 ## Testing
 
-The project includes documented test cases covering safe and unsafe states, resource requests, deadlock detection, and resource allocation graphs.
+The project includes documented test cases covering:
 
-See [TEST_CASES.md](tests/TEST_CASES.md) for the test cases.
+- Banker's Algorithm safe and unsafe states.
+- Invalid process and resource counts.
+- Resource requests that are granted or denied.
+- Resource request rollback.
+- Deadlock detection with and without deadlock.
+- Resource Allocation Graph edges.
+- File input scenarios.
+
+See [TEST_CASES.md](tests/TEST_CASES.md) for the documented test cases.
 
 ## Learning Objectives
 
 - Understand deadlock handling in Operating Systems.
 - Learn how Banker's Algorithm works.
 - Understand safe and unsafe system states.
+- Calculate the Need matrix and safe sequence.
 - Simulate resource allocation and requests.
+- Understand resource request granting and rollback.
 - Identify deadlocked processes.
 - Understand Resource Allocation Graphs.
 
 ## Author
 
 Developed as an individual Operating Systems Lab project.
+

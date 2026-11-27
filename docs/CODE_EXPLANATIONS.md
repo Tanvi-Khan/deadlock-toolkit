@@ -47,3 +47,49 @@ The program displays these relationships as text in the terminal.
 ## 5. Main Menu
 
 The main function displays the menu, receives the user's choice, and calls the corresponding function from `bankers.c`.
+
+## Additional File Input Functions
+
+### 1. bankers_resource_request_file_input()
+
+This function reads resource allocation and request information from a file.
+
+Main tasks:
+- Reads the number of processes and resources.
+- Reads the Allocation matrix.
+- Reads the Maximum matrix.
+- Reads the Available vector.
+- Reads the process number and its Request vector.
+- Validates the input data.
+- Checks whether the request exceeds Need or Available resources.
+- Temporarily allocates the requested resources and runs the safety algorithm.
+- Grants the request if the system remains safe.
+- Denies the request and restores the original state if the system becomes unsafe.
+
+### 2. deadlock_detection_file_input()
+
+This function performs deadlock detection using data from an input file.
+
+Main tasks:
+- Reads the number of processes and resources.
+- Reads the Allocation matrix.
+- Reads the Request matrix.
+- Reads the Available vector.
+- Validates the input dimensions and resource values.
+- Uses the Work and Finish arrays to detect deadlocked processes.
+- Displays whether deadlock exists and identifies the deadlocked processes.
+
+## Main Menu Updates
+
+The main.c file provides a menu to access all project features.
+
+The menu includes:
+- Banker's Algorithm with manual input.
+- Resource Request Simulator with manual input.
+- Resource Request from file.
+- Deadlock Detection with manual input.
+- Resource Allocation Graph.
+- Sample Scenario.
+- Banker's Algorithm from file.
+- Deadlock Detection from file.
+- Exit.

@@ -102,3 +102,40 @@
 - **Expected Result:** No allocation edges, no request edges, and Graph has no edges.
 - **Actual Result:** System correctly displayed that the graph has no edges.
 - **Status:** PASS
+
+## 13. Banker's Algorithm File Input - Safe State
+- **Input:** `examples/bankers_safe.txt`
+- **Expected Result:** System is in SAFE state.
+- **Expected Sequence:** P1 -> P3 -> P4 -> P0 -> P2
+- **Actual Result:** System is in SAFE state with expected sequence.
+- **Status:** PASS
+
+## 14. Banker's Algorithm File Input - Unsafe State
+- **Input:** `examples/bankers_unsafe.txt`
+- **Expected Result:** System is in UNSAFE state.
+- **Actual Result:** No safe sequence exists.
+- **Status:** PASS
+
+## 15. Deadlock Detection File Input - No Deadlock
+- **Input:** `examples/deadlock_no_deadlock.txt`
+- **Expected Result:** No deadlock detected.
+- **Actual Result:** No deadlock detected.
+- **Status:** PASS
+
+## 16. Deadlock Detection File Input - Deadlock Found
+- **Input:** `examples/deadlock_detected.txt`
+- **Expected Result:** P0, P1 and P2 are deadlocked.
+- **Actual Result:** All three processes were detected as deadlocked.
+- **Status:** PASS
+
+## 17. Resource Request File Input - Request Granted
+- **Input:** `examples/request_granted.txt`
+- **Expected Result:** Request granted to P1.
+- **Actual Result:** System remained in SAFE state and request was granted.
+- **Status:** PASS
+
+## 18. Resource Request File Input - Unsafe State and Rollback
+- **Input:** `examples/request_unsafe.txt`
+- **Expected Result:** Request denied and original allocation restored.
+- **Actual Result:** Unsafe state detected, request denied and allocation rolled back successfully.
+- **Status:** PASS

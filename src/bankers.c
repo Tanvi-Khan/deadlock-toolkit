@@ -533,6 +533,170 @@ void bankers_resource_request(void)
     }
 }
 
+// Resource Request From File
+void bankers_resource_request_file_input(void)
+{
+    int processes, resources;
+    char filename[256];
+
+    printf("\n--- Resource Request From File ---\n");
+    printf("Enter input file path: ");
+    scanf("%255s", filename);
+
+    FILE *file = fopen(filename, "r");
+
+    if (file == NULL)
+    {
+        printf("Error: Cannot open file.\n");
+        return;
+    }
+
+    if (fscanf(file, "%d %d", &processes, &resources) != 2 ||
+        processes <= 0 || resources <= 0 ||
+        processes > 100 || resources > 100)
+    {
+        printf("Error: Invalid process or resource count.\n");
+        fclose(file);
+        return;
+    }
+
+    int allocation[processes][resources];
+    int maximum[processes][resources];
+    int available[resources];
+    int need[processes][resources];
+    int request[resources];
+    int process;
+
+    printf("Reading Allocation Matrix...\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            if (fscanf(file, "%d", &allocation[i][j]) != 1 ||
+                allocation[i][j] < 0)
+            {
+                printf("Error: Invalid Allocation matrix.\n");
+                fclose(file);
+                return;
+            }
+        }
+    }
+
+    printf("Reading Maximum Matrix...\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            if (fscanf(file, "%d", &maximum[i][j]) != 1 ||
+                maximum[i][j] < allocation[i][j])
+            {
+                printf("Error: Invalid Maximum matrix.\n");
+                fclose(file);
+                return;
+            }
+
+            need[i][j] = maximum[i][j] - allocation[i][j];
+        }
+    }
+
+    printf("Reading Available Vector...\n");
+
+    for (int j = 0; j < resources; j++)
+    {
+        if (fscanf(file, "%d", &available[j]) != 1 ||
+            available[j] < 0)
+        {
+            printf("Error: Invalid Available vector.\n");
+            fclose(file);
+            return;
+        }
+    }
+
+    printf("Reading Process Number...\n");
+
+    if (fscanf(file, "%d", &process) != 1 ||
+        process < 0 || process >= processes)
+    {
+        printf("Error: Invalid process number.\n");
+        fclose(file);
+        return;
+    }
+
+    printf("Reading Request Vector...\n");
+
+    for (int j = 0; j < resources; j++)
+    {
+        if (fscanf(file, "%d", &request[j]) != 1 ||
+            request[j] < 0)
+        {
+            printf("Error: Invalid Request vector.\n");
+            fclose(file);
+            return;
+        }
+    }
+
+    fclose(file);
+
+    // Check Request <= Need
+    for (int j = 0; j < resources; j++)
+    {
+        if (request[j] > need[process][j])
+        {
+            printf("\nRequest denied: Exceeds maximum claim.\n");
+            return;
+        }
+    }
+
+    // Check Request <= Available
+    for (int j = 0; j < resources; j++)
+    {
+        if (request[j] > available[j])
+        {
+            printf("\nRequest cannot be granted now.\n");
+            printf("Insufficient available resources. Process must wait.\n");
+            return;
+        }
+    }
+
+    // Tentative Allocation
+    for (int j = 0; j < resources; j++)
+    {
+        available[j] -= request[j];
+        allocation[process][j] += request[j];
+    }
+
+    printf("\nChecking safety after tentative allocation...\n");
+
+    int safe = run_safety_algorithm(
+        processes, resources, allocation, maximum, available, 1
+    );
+
+    if (safe == 1)
+    {
+        printf("\nRequest GRANTED to P%d.\n", process);
+    }
+    else
+    {
+        // Rollback
+        for (int j = 0; j < resources; j++)
+        {
+            available[j] += request[j];
+            allocation[process][j] -= request[j];
+        }
+
+        printf("\nRequest DENIED.\n");
+        printf("Unsafe state detected. Allocation rolled back.\n");
+
+        printf("\n--- Restored Original State ---\n");
+
+        run_safety_algorithm(
+            processes, resources, allocation, maximum, available, 0
+        );
+    }
+}
+
 // Deadlock Detection Algorithm
 void deadlock_detection(void)
 {
@@ -700,6 +864,162 @@ void deadlock_detection(void)
     }
 }
 
+// Deadlock Detection From File
+void deadlock_detection_file_input(void)
+{
+    int processes, resources;
+    char filename[256];
+
+    printf("\n--- Deadlock Detection From File ---\n");
+    printf("Enter input file path: ");
+    scanf("%255s", filename);
+
+    FILE *file = fopen(filename, "r");
+
+    if (file == NULL)
+    {
+        printf("Error: Cannot open file.\n");
+        return;
+    }
+
+    if (fscanf(file, "%d %d", &processes, &resources) != 2 ||
+        processes <= 0 || resources <= 0 ||
+        processes > 100 || resources > 100)
+    {
+        printf("Error: Invalid process or resource count.\n");
+        fclose(file);
+        return;
+    }
+
+    int allocation[processes][resources];
+    int request[processes][resources];
+    int available[resources];
+    int work[resources];
+    int finish[processes];
+
+    printf("Reading Allocation Matrix...\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            if (fscanf(file, "%d", &allocation[i][j]) != 1 ||
+                allocation[i][j] < 0)
+            {
+                printf("Error: Invalid Allocation matrix.\n");
+                fclose(file);
+                return;
+            }
+        }
+    }
+
+    printf("Reading Request Matrix...\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        for (int j = 0; j < resources; j++)
+        {
+            if (fscanf(file, "%d", &request[i][j]) != 1 ||
+                request[i][j] < 0)
+            {
+                printf("Error: Invalid Request matrix.\n");
+                fclose(file);
+                return;
+            }
+        }
+    }
+
+    printf("Reading Available Vector...\n");
+
+    for (int j = 0; j < resources; j++)
+    {
+        if (fscanf(file, "%d", &available[j]) != 1 ||
+            available[j] < 0)
+        {
+            printf("Error: Invalid Available vector.\n");
+            fclose(file);
+            return;
+        }
+
+        work[j] = available[j];
+    }
+
+    fclose(file);
+
+    for (int i = 0; i < processes; i++)
+    {
+        int hasAllocation = 0;
+
+        for (int j = 0; j < resources; j++)
+        {
+            if (allocation[i][j] > 0)
+            {
+                hasAllocation = 1;
+                break;
+            }
+        }
+
+        finish[i] = (hasAllocation == 0) ? 1 : 0;
+    }
+
+    int progress;
+
+    do
+    {
+        progress = 0;
+
+        for (int i = 0; i < processes; i++)
+        {
+            if (finish[i] == 0)
+            {
+                int canFinish = 1;
+
+                for (int j = 0; j < resources; j++)
+                {
+                    if (request[i][j] > work[j])
+                    {
+                        canFinish = 0;
+                        break;
+                    }
+                }
+
+                if (canFinish)
+                {
+                    for (int j = 0; j < resources; j++)
+                    {
+                        work[j] += allocation[i][j];
+                    }
+
+                    finish[i] = 1;
+                    progress = 1;
+                }
+            }
+        }
+
+    } while (progress);
+
+    int deadlockCount = 0;
+
+    printf("\n--- Deadlock Detection Result ---\n");
+
+    for (int i = 0; i < processes; i++)
+    {
+        if (finish[i] == 0)
+        {
+            printf("P%d is DEADLOCKED.\n", i);
+            deadlockCount++;
+        }
+    }
+
+    if (deadlockCount == 0)
+    {
+        printf("No deadlock detected.\n");
+    }
+    else
+    {
+        printf("Total deadlocked processes: %d\n", deadlockCount);
+    }
+}
 
 // Resource Allocation Graph
 void resource_allocation_graph(void)
