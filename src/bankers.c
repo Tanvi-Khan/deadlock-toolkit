@@ -208,20 +208,30 @@ void bankers_safety_check(void)
     printf("\n--- Banker's Algorithm ---\n");
 
     printf("Enter number of processes: ");
-    scanf("%d", &processes);
 
-    if (processes <= 0)
+    if (scanf("%d", &processes) != 1)
     {
-        printf("Error: Number of processes must be positive.\n");
+        printf("Error: Invalid process count.\n");
+        return;
+    }
+
+    if (processes <= 0 || processes > 100)
+    {
+        printf("Error: Processes must be between 1 and 100.\n");
         return;
     }
 
     printf("Enter number of resource types: ");
-    scanf("%d", &resources);
 
-    if (resources <= 0)
+    if (scanf("%d", &resources) != 1)
     {
-        printf("Error: Number of resources must be positive.\n");
+        printf("Error: Invalid resource count.\n");
+        return;
+    }
+
+    if (resources <= 0 || resources > 100)
+    {
+        printf("Error: Resources must be between 1 and 100.\n");
         return;
     }
 
@@ -238,7 +248,11 @@ void bankers_safety_check(void)
 
         for (int j = 0; j < resources; j++)
         {
-            scanf("%d", &allocation[i][j]);
+            if (scanf("%d", &allocation[i][j]) != 1)
+              {
+                 printf("Error: Invalid Allocation input.\n");
+                 return;
+              }
 
             if (allocation[i][j] < 0)
             {
@@ -257,7 +271,11 @@ void bankers_safety_check(void)
 
         for (int j = 0; j < resources; j++)
         {
-            scanf("%d", &maximum[i][j]);
+            if (scanf("%d", &maximum[i][j]) != 1)
+            {
+                printf("Error: Invalid Maximum input.\n");
+                return;
+            }
 
             if (maximum[i][j] < allocation[i][j])
             {
@@ -272,7 +290,11 @@ void bankers_safety_check(void)
 
     for (int j = 0; j < resources; j++)
     {
-        scanf("%d", &available[j]);
+        if (scanf("%d", &available[j]) != 1)
+        {
+            printf("Error: Invalid Available resource input.\n");
+            return;
+        }
 
         if (available[j] < 0)
         {
@@ -443,7 +465,13 @@ void bankers_resource_request(void)
     printf("Sample Scenario Loaded.\n");
 
     printf("Enter process number (0-4): ");
-    scanf("%d", &process);
+
+    if (scanf("%d", &process) != 1)
+
+    {
+       printf("Error: Invalid process number.\n");
+       return;
+    }
 
     if (process < 0 || process >= processes)
     {
@@ -465,7 +493,11 @@ void bankers_resource_request(void)
 
     for (int j = 0; j < resources; j++)
     {
-        scanf("%d", &request[j]);
+        if (scanf("%d", &request[j]) != 1)
+        {
+             printf("Error: Invalid resource request input.\n");
+             return;
+        }
 
         if (request[j] < 0)
         {
@@ -705,20 +737,18 @@ void deadlock_detection(void)
     printf("\n--- Deadlock Detection ---\n");
 
     printf("Enter number of processes: ");
-    scanf("%d", &processes);
 
-    if (processes <= 0)
+    if (scanf("%d", &processes) != 1 || processes <= 0 || processes > 100)
     {
-        printf("Error: Number of processes must be positive.\n");
+        printf("Error: Processes must be between 1 and 100.\n");
         return;
     }
 
     printf("Enter number of resource types: ");
-    scanf("%d", &resources);
 
-    if (resources <= 0)
+    if (scanf("%d", &resources) != 1 || resources <= 0 || resources > 100)
     {
-        printf("Error: Number of resources must be positive.\n");
+        printf("Error: Resources must be between 1 and 100.\n");
         return;
     }
 
@@ -737,7 +767,11 @@ void deadlock_detection(void)
 
         for (int j = 0; j < resources; j++)
         {
-            scanf("%d", &allocation[i][j]);
+            if (scanf("%d", &allocation[i][j]) != 1)
+            {
+                printf("Error: Invalid Allocation input.\n");
+                return;
+            }
 
             if (allocation[i][j] < 0)
             {
@@ -756,7 +790,11 @@ void deadlock_detection(void)
 
         for (int j = 0; j < resources; j++)
         {
-            scanf("%d", &request[i][j]);
+            if (scanf("%d", &request[i][j]) != 1)
+            {
+                 printf("Error: Invalid Request input.\n");
+                 return;
+            }
 
             if (request[i][j] < 0)
             {
@@ -771,7 +809,11 @@ void deadlock_detection(void)
 
     for (int j = 0; j < resources; j++)
     {
-        scanf("%d", &available[j]);
+        if (scanf("%d", &available[j]) != 1)
+        {
+           printf("Error: Invalid Available resource input.\n");
+           return;
+        }
 
         if (available[j] < 0)
         {
@@ -1029,21 +1071,19 @@ void resource_allocation_graph(void)
     printf("\n--- Resource Allocation Graph ---\n");
 
     printf("Enter number of processes: ");
-    scanf("%d", &processes);
 
-    if (processes <= 0)
+    if (scanf("%d", &processes) != 1 || processes <= 0 || processes > 100)
     {
-        printf("Error: Number of processes must be positive.\n");
-        return;
+      printf("Error: Processes must be between 1 and 100.\n");
+      return;
     }
 
     printf("Enter number of resource types: ");
-    scanf("%d", &resources);
 
-    if (resources <= 0)
+    if (scanf("%d", &resources) != 1 || resources <= 0 || resources > 100)
     {
-        printf("Error: Number of resources must be positive.\n");
-        return;
+      printf("Error: Resources must be between 1 and 100.\n");
+      return;
     }
 
     int allocation[processes][resources];
@@ -1058,7 +1098,11 @@ void resource_allocation_graph(void)
 
         for (int j = 0; j < resources; j++)
         {
-            scanf("%d", &allocation[i][j]);
+            if (scanf("%d", &allocation[i][j]) != 1)
+            {
+                 printf("Error: Invalid Allocation input.\n");
+                 return;
+            }
 
             if (allocation[i][j] < 0)
             {
@@ -1077,7 +1121,11 @@ void resource_allocation_graph(void)
 
         for (int j = 0; j < resources; j++)
         {
-            scanf("%d", &request[i][j]);
+            if (scanf("%d", &request[i][j]) != 1)
+            {
+                 printf("Error: Invalid Request input.\n");
+                 return;
+            }
 
             if (request[i][j] < 0)
             {

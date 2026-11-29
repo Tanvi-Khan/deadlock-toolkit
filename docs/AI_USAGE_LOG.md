@@ -20,4 +20,11 @@ AI assistance was used as a learning and support tool throughout the development
 
 ## 4. Testing and Verification
 
-The project was compiled using GCC and tested with multiple scenarios. Test cases and their results are documented in `tests/TEST_CASES.md`.
+The project was compiled using GCC and tested with multiple scenarios, including normal operations, invalid inputs, and file input cases.
+
+A total of 18 documented test cases were executed. Their expected results and actual execution results are available in:
+
+- `tests/TEST_CASES.md`
+- `tests/TEST_REPORT.md`
+
+The developer manually tested the program and verified the outputs.

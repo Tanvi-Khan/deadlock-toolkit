@@ -1,4 +1,3 @@
-
 # Deadlock Toolkit
 
 A terminal-based deadlock simulator developed in C for Operating System Lab.
@@ -15,14 +14,21 @@ Deadlock Toolkit is an educational project that demonstrates important deadlock 
 - **Deadlock Detection:** Detects processes involved in a deadlock using Allocation, Request, and Available data.
 - **Resource Allocation Graph:** Displays resource allocation and request edges in text format.
 - **Sample Scenario:** Loads a predefined safe scenario for testing Banker's Algorithm.
-- **Input Validation:** Checks important input conditions such as positive dimensions, non-negative resource values, and valid process numbers.
+- **Input Validation:** Checks important input conditions such as valid dimensions, non-negative resource values, and valid process numbers.
 
 ## Technologies Used
 
 - C Programming Language
 - GCC Compiler
 - Linux Terminal
+- GNU Make
 - Makefile
+
+## Requirements
+
+- GCC compiler
+- GNU Make
+- Linux environment
 
 ## Project Structure
 
@@ -34,15 +40,25 @@ deadlock-toolkit/
 │   ├── main.c
 │   └── bankers.c
 ├── tests/
-│   └── TEST_CASES.md
+│   ├── TEST_CASES.md
+│   └── TEST_REPORT.md
 ├── examples/
 │   ├── bankers_safe.txt
 │   ├── bankers_unsafe.txt
 │   ├── deadlock_no_deadlock.txt
 │   ├── deadlock_detected.txt
 │   ├── request_granted.txt
-│   └── request_unsafe.txt
+│   ├── request_unsafe.txt
+│   └── sample_scenarios.txt
 ├── docs/
+│   ├── demo/
+│   ├── AI_USAGE_LOG.md
+│   ├── CODE_EXPLANATIONS.md
+│   ├── DESIGN.md
+│   ├── OS_CONCEPTS.md
+│   ├── PROPOSAL.md
+│   ├── USER_GUIDE.md
+│   └── slides.pdf
 ├── makefile
 └── README.md
 ```
@@ -95,6 +111,7 @@ The `examples/` directory contains sample input files:
 - `deadlock_detected.txt` - Scenario with deadlock.
 - `request_granted.txt` - Resource request that can be granted.
 - `request_unsafe.txt` - Resource request that must be denied.
+- `sample_scenarios.txt` - Sample scenario data.
 
 To use a file input option:
 
@@ -110,17 +127,22 @@ examples/request_granted.txt
 
 ## Testing
 
-The project includes documented test cases covering:
+The project includes 18 documented test cases covering:
 
 - Banker's Algorithm safe and unsafe states.
-- Invalid process and resource counts.
+- Negative Allocation and invalid resource values.
+- Maximum values smaller than Allocation.
 - Resource requests that are granted or denied.
 - Resource request rollback.
+- Requests exceeding maximum claims.
+- Insufficient available resources.
 - Deadlock detection with and without deadlock.
 - Resource Allocation Graph edges.
 - File input scenarios.
 
 See [TEST_CASES.md](tests/TEST_CASES.md) for the documented test cases.
+
+See [TEST_REPORT.md](tests/TEST_REPORT.md) for the actual testing results.
 
 ## Learning Objectives
 
@@ -136,4 +158,3 @@ See [TEST_CASES.md](tests/TEST_CASES.md) for the documented test cases.
 ## Author
 
 Developed as an individual Operating Systems Lab project.
-

@@ -3,7 +3,7 @@
 ## 1. Banker's Safety Algorithm
 
 ### Test 1: Safe State
-- **Input:** Sample Scenario (Option 5)
+- **Input:** Sample Scenario (Option 6)
 - **Expected Result:** System is in SAFE state.
 - **Expected Sequence:** P1 → P3 → P4 → P0 → P2
 - **Actual Result:** System entered SAFE state with the expected safe sequence.
@@ -99,9 +99,11 @@
 - Request:
   0 0
   0 0
-- **Expected Result:** No allocation edges, no request edges, and Graph has no edges.
+- **Expected Result:** No allocation edges, no request edges. The graph should be empty.
 - **Actual Result:** System correctly displayed that the graph has no edges.
 - **Status:** PASS
+
+## 5. File Input Tests
 
 ## 13. Banker's Algorithm File Input - Safe State
 - **Input:** `examples/bankers_safe.txt`

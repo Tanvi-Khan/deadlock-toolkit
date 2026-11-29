@@ -134,6 +134,10 @@ Documented test cases are available in:
 
 `tests/TEST_CASES.md`
 
+Test execution results are available in:
+
+`tests/TEST_REPORT.md`
+
 Sample input files are available in:
 
 `examples/`

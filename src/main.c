@@ -27,9 +27,17 @@ int main(void)
 
         if (scanf("%d", &choice) != 1)
         {
+            int ch;
+
+            if (feof(stdin))
+            {
+                printf("\nInput ended. Exiting program.\n");
+                break;
+            }
+
             printf("Invalid input! Please enter a number.\n");
 
-            while (getchar() != '\n');
+            while ((ch = getchar()) != '\n' && ch != EOF);
 
             choice = 0;
             continue;
