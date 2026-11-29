@@ -47,7 +47,7 @@ The program provides the following options:
 4. **Deadlock Detection:** Enter Allocation, Request, and Available data manually to detect deadlocked processes.
 5. **Resource Allocation Graph:** Display resource allocation and request edges.
 6. **Load Sample Scenario:** Load a predefined Banker's Algorithm scenario.
-7. **Banker's Algorithm From File:** Load Allocation, Maximum, and Available data from a file and check system safety.
+7. **Load Scenario From File:** Load Allocation, Maximum, and Available data from an input file and check system safety.
 8. **Deadlock Detection From File:** Load Allocation, Request, and Available data from a file to detect deadlocks.
 9. **Exit:** Close the program.
 

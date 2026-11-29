@@ -81,7 +81,7 @@ make
 4. Deadlock Detection - Manual Input
 5. Resource Allocation Graph
 6. Load Sample Scenario
-7. Banker's Algorithm From File
+7. Load Scenario From File
 8. Deadlock Detection From File
 9. Exit
 
